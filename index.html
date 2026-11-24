@@ -90,6 +90,14 @@ td.good{background:#dcfce7}td.mid{background:#ffedd5}td.bad{background:#fee2e2}
 .fs-msg.bad{display:block;background:#fee2e2;color:#9b1c1c}
 .fs-msg.info{display:block;background:#eef2ff;color:#3730a3}
 .phwait{display:inline-block;width:160px;height:110px;border-radius:8px;border:2px dashed #86efac;background:#f0fdf4;color:var(--muted);font-size:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+/* 👥 Partnerarbeit */
+.grp{border:2px solid #c7d7fe;background:#f5f8ff;border-radius:12px;padding:10px 14px;margin-top:10px}
+.grp-h{font-weight:700;font-size:18px}.grp-l{list-style:none;padding:0;margin:8px 0}
+.grp-l li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--line)}
+.grp-du{background:var(--accent);border-radius:8px;padding:0 7px;font-size:14px;font-weight:700}
+.grp-x{border:0;background:#e5e9f2;border-radius:8px;padding:5px 10px;font-size:14.5px;cursor:pointer}.grp-x.arm{background:var(--bad);color:#fff}
+.grp-tip{font-size:15px;color:var(--muted);margin:8px 0 0}
+.fs-box .grp-cancel{background:#e5e9f2;color:var(--ink);margin-top:8px}
 /* 🇬🇧 DFU-Hilfe */
 .dfu{text-decoration:underline dotted #2563eb 2px;text-underline-offset:3px;cursor:help;-webkit-tap-highlight-color:rgba(37,99,235,.15)}
 body.dfu-off .dfu{text-decoration:none;cursor:inherit}
@@ -113,6 +121,50 @@ body.dfu-off .dfu{text-decoration:none;cursor:inherit}
 .witem .wen{grid-column:2;color:var(--muted);font-style:italic;font-size:15.5px}.witem .wmk{grid-column:3;grid-row:1/3;text-align:center}
 .tcard .tq{font-size:19px;margin:12px 0}.tq-big{font-size:26px;font-weight:700;margin:6px 0}.tq-en{font-style:italic;color:#1e40af}
 .tops .opt{min-width:150px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:flex-end;margin:6px 0 10px}
+.pfig{max-width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:12px}
+input.okc{border-color:var(--ok);background:#dcfce7}input.bad{border-color:var(--bad);background:#fee2e2}
+nav .navg{font-weight:800;color:#334155;font-size:14.5px;align-self:center;margin-left:8px}
+nav .navsep{width:6px}
+.qtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-bottom:4px}
+.qtop h3{color:var(--ink)}
+.qclock{margin-left:auto;font-size:13px;font-weight:700;color:#5b6577;background:#eef2f8;border-radius:20px;padding:2px 9px;white-space:nowrap}
+.qclock.warn{background:#fff1dc;color:#b45309}.qclock.over{background:#fde2e2;color:#b91c1c}.qclock.fin{opacity:.7}
+td.ctl .qclock{display:inline-block;margin-left:6px}
+.timenote{display:none;margin:6px 0;background:#fff1dc;border-left:4px solid #f59e0b;border-radius:8px;padding:6px 10px;font-size:15px}
+.timenote.show{display:block}
+.tip{margin-top:5px;background:#fff8e1;border-radius:8px;padding:5px 10px;color:#1d2433}
+.fb.saved{color:#1d4ed8}
+.q.tsaved{border-color:#93c5fd;background:#f5f9ff}
+.awaynote{background:#fff1dc;border:1px solid #f59e0b;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15.5px}
+.trev{margin-top:12px}.trev h4{margin:6px 0}
+.trev .rv{border:1px solid var(--line);border-left:5px solid #9aa6b8;border-radius:10px;padding:8px 12px;margin:8px 0;background:#fff;font-size:16px}
+.trev .rv.ok{border-left-color:var(--ok)}.trev .rv.bad{border-left-color:var(--bad)}
+.trev .rvh{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:3px}
+.trev .rvt{margin-left:auto;font-size:13px;color:#5b6577}.trev .rvt.warn{color:#b45309}.trev .rvt.over{color:#b91c1c}
+.stepbox{border-top:1px dashed var(--line);padding-top:8px;margin-top:10px}
+.stepbox h4{margin:0 0 4px;color:#1e40af}
+.stepbox.locked{opacity:.45}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:6px 18px}
+.mgrid label{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:16px}
+.mgrid label span{font-weight:700;margin-left:auto}
+.mgrid input.num{width:100px}
+.exp.card{border:2px solid var(--line)}.exp.card.complete{border-color:#86efac}
+table.calc input.num{width:90px}
+table.calc td.ctl{white-space:nowrap}
+tr.fbrow td{border-top:0;text-align:left;padding:0 8px}
+tr.fbrow .fb:empty{display:none}
+.tq2{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:#fcfdff}
+.tq2 .qtop{color:var(--ink);font-size:17px}
+.calcbox{position:fixed;right:14px;bottom:14px;z-index:250;background:#1e293b;color:#fff;border-radius:16px;padding:10px;width:250px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.calcbox .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.calcbox .cx{background:#334155;color:#fff;border:0;border-radius:8px;padding:3px 9px;cursor:pointer}
+.calcbox .cd{background:#f8fafc;color:#111;border-radius:10px;padding:8px 10px;font-size:24px;text-align:right;min-height:44px;overflow:hidden;white-space:nowrap;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.calcbox .ck{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.calcbox .ck button{font-size:20px;padding:10px 0;border:0;border-radius:10px;background:#475569;color:#fff;cursor:pointer}
+.calcbox .ck button.op{background:#2563eb}.calcbox .ck button.eq{background:var(--ok);grid-row:span 2}.calcbox .ck button.zero{grid-column:span 2}
+@media(max-width:700px){.mgrid{grid-template-columns:1fr}}
+.tq2 p{margin:4px 0}
 </style>
 </head>
 <body>
@@ -123,6 +175,7 @@ body.dfu-off .dfu{text-decoration:none;cursor:inherit}
     <span class="chip prog" id="hProg">0 %</span>
     <span class="chip wr" id="hWrong">❌ 0</span>
     <span class="cstat" id="cloudStatus"></span>
+    <button class="hbtn" id="hCalc">🧮 Rechner</button>
     <button class="hbtn" id="hDfu">🇬🇧 Hilfe: an</button>
     <button class="hbtn" id="hSave">💾 Speichern</button>
     <button class="hbtn" id="hLoad">📂 Laden</button>
@@ -146,6 +199,7 @@ body.dfu-off .dfu{text-decoration:none;cursor:inherit}
       <li><b>Vergleich:</b> Passt die Messung zur Vorhersage? Warum (nicht)?</li>
     </ol>
     <p>Am Ende erstellst du ein <b>PDF-Protokoll</b> und schickst es deinem Lehrer.</p>
+    <div class="warn">👀 <b>Bleib auf dieser Seite!</b> Wenn du in eine andere App oder einen anderen Tab wechselst, wird das gespeichert und deiner Lehrkraft gemeldet. Zum Rechnen gibt es oben den <b>🧮 Rechner</b>. Die Kamera für die Fotos darfst du benutzen. <span class="en">(stay on this page – use the built-in calculator)</span></div>
     <div class="note hidden" id="cloudInfo">☁️ Du bist angemeldet. Alles wird <b>automatisch gespeichert</b> – auch deine Fotos. Oben siehst du: <b>☁️ Gespeichert</b>. Du kannst auf jedem iPad weitermachen. Am Ende der Stunde: oben auf <b>🚪 Abmelden</b> klicken. <span class="en">(automatisch = automatically · abmelden = log out)</span></div>
     <div class="warn" id="fileInfo">💾 <b>Wichtig:</b> Klicke oben auf <b>„Speichern“</b>, wenn du eine Pause machst. Dann bekommst du eine Datei. Mit <b>„Laden“</b> kannst du später weiterarbeiten – auch auf einem anderen Gerät.</div>
   </div>
@@ -153,7 +207,8 @@ body.dfu-off .dfu{text-decoration:none;cursor:inherit}
     <h3>Wer seid ihr?</h3>
     <div class="row"><span class="lbl">Name:</span><input type="text" id="inName" style="width:260px" placeholder="Vorname Nachname"></div>
     <div class="row"><span class="lbl">Klasse:</span><input type="text" id="inKlasse" style="width:100px" placeholder="8b"></div>
-    <div class="row"><span class="lbl">Partner:</span><input type="text" id="inPartner" style="width:260px" placeholder="Name(n)"></div>
+    <div class="row" id="partnerRow"><span class="lbl">Partner:</span><input type="text" id="inPartner" style="width:260px" placeholder="Name(n)"></div>
+    <div id="grpBox"></div>
     <div class="row"><span class="lbl">Datum:</span><input type="text" id="inDatum" style="width:160px"></div>
   </div>
   <div class="next"><span></span><button class="btn" data-go="p1">Los geht's! →</button></div>
@@ -588,9 +643,9 @@ const EXP = {
     { pre: 'Bei einem echten Versuch gibt es immer kleine', opts: ['Abweichungen', 'Drehpunkte', 'Hebel'], ans: 'Abweichungen', post: '.' }
   ],
   th: [
-    { id: 'th1', q: 'Wann ist der Hebel im Gleichgewicht?', opts: ['Wenn links und rechts gleich viele Massestücke hängen.', 'Wenn das Drehmoment links gleich groß ist wie rechts.', 'Wenn links und rechts der Abstand gleich ist.'], c: 1 },
-    { id: 'th2', q: 'Rechts hängen doppelt so viele Massestücke wie links. Wo müssen sie hängen?', opts: ['Doppelt so weit weg vom Drehpunkt.', 'Gleich weit weg.', 'Halb so weit weg vom Drehpunkt.'], c: 2 },
-    { id: 'dex', q: 'Warum braucht man beim schrägen Ziehen mehr Kraft?', opts: ['Der Kraftmesser ist kaputt.', 'Nur ein Teil der Kraft dreht den Hebel. Der wirksame Hebelarm ist kleiner.', 'Die Massestücke werden schwerer.', 'Die Reibung wird kleiner.'], c: 1 }
+    { id: 'th1', q: 'Wann ist der Hebel im Gleichgewicht?', opts: ['Wenn links und rechts gleich viele Massestücke hängen.', 'Wenn das Drehmoment links gleich groß ist wie rechts.', 'Wenn links und rechts der Abstand gleich ist.'], c: 1, why: ['Nicht nur die Anzahl zählt. Auch der Abstand zum Drehpunkt ist wichtig: Es zählt Kraft · Abstand.', '', 'Nicht nur der Abstand zählt. Auch die Kraft ist wichtig: Es zählt Kraft · Abstand.'] },
+    { id: 'th2', q: 'Rechts hängen doppelt so viele Massestücke wie links. Wo müssen sie hängen?', opts: ['Doppelt so weit weg vom Drehpunkt.', 'Gleich weit weg.', 'Halb so weit weg vom Drehpunkt.'], c: 2, why: ['Dann wäre das Drehmoment rechts 4-mal so groß. F · r muss links und rechts gleich sein.', 'Gleich weit weg mit doppelter Kraft → rechts doppeltes Drehmoment. Der Hebel kippt nach rechts.', ''] },
+    { id: 'dex', q: 'Warum braucht man beim schrägen Ziehen mehr Kraft?', opts: ['Der Kraftmesser ist kaputt.', 'Nur ein Teil der Kraft dreht den Hebel. Der wirksame Hebelarm ist kleiner.', 'Die Massestücke werden schwerer.', 'Die Reibung wird kleiner.'], c: 1, why: ['Der Kraftmesser ist in Ordnung. Denk an die Richtung der Kraft.', '', 'Die Massestücke ändern sich nicht. Denk an die Richtung der Kraft.', 'Weniger Reibung würde die Kraft kleiner machen, nicht größer. Denk an den Hebelarm.'] }
   ]
 };
 EXP.rows = [].concat(...EXP.groups.map(g => g.rows.map(r => Object.assign({ kind: g.kind, group: g.key }, r))));
@@ -677,7 +732,8 @@ function buildExpPDF(st) {
   pdf.table([{ w: 1, label: 'Name' }, { w: 0.5, label: 'Klasse' }, { w: 1, label: 'Partner / Gruppe' }, { w: 0.6, label: 'Datum' }],
     [[{ t: name, bold: true }, st.klasse || '', st.partner || '', st.datum || '']], { size: 10 });
   const prog = expProgress(st), W = expWrong(st);
-  pdf.para(`Bearbeitet: ${prog.pct} %  ·  Fehlversuche gesamt: ${W.total}`, { size: 9, color: [90, 90, 90] });
+  const A_ = st.away || { n: 0, sec: 0 }, Q_ = st.qt || {}, ks_ = Object.keys(Q_), m_ = s => Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
+  pdf.para(`Bearbeitet: ${prog.pct} %  ·  Fehlversuche gesamt: ${W.total}  ·  Seite verlassen: ${A_.n || 0}-mal (${m_(A_.sec || 0)} min)  ·  Arbeitszeit (Aufgaben): ${m_(ks_.reduce((a, k) => a + Q_[k][0], 0))} min, davon ${ks_.filter(k => Q_[k][1] === 2).length} Aufgaben mit über 150 % der geplanten Zeit`, { size: 9, color: [90, 90, 90] });
 
   pdf.h2('1  Vorbereitung');
   pdf.table([{ w: 2, label: 'Frage' }, { w: 1.4, label: 'Antwort' }], [
@@ -791,10 +847,11 @@ global.HB = { encrypt, decrypt, saveFile, download, pickFiles, safeName, today, 
 
 </script>
 <script>
-/* ================= ☁️ Online speichern (Google Sheets + Drive) – Version 2 =================
+/* ================= ☁️ Online speichern (Google Sheets + Drive) – Version 3 (Partnerarbeit) =================
    Gleicher Baustein für alle Übungsseiten. Die Seite liefert:
      app, titel, getState(), setState(st|null), getSummary(), onLogin(info), hasProgress()
-     optional: photos() → [{key, ph}]  (ph = {src, w, h, t, fid}),  onPhotos()
+     optional: photos() → [{key, ph}]  (ph = {src, w, h, t, fid}),  onPhotos(),  onGroup(gruppe)
+   Partnerarbeit: Cloud.renderGroup(element) zeigt die Gruppe und „Partner hinzufügen“.
    Server-Adresse: Link-Parameter ?s=<ID>  (oder STANDARD_ID unten eintragen).
    Ohne Server-ID arbeitet die Seite wie früher nur auf dem Gerät.                           */
 const Cloud=(function(){
@@ -805,14 +862,21 @@ const Cloud=(function(){
     gesperrt:'Zu viele falsche Versuche. Warte 10 Minuten oder frag deine Lehrerin / deinen Lehrer.',
     klasse:'Diese Seite ist für deine Klasse nicht freigeschaltet. Frag deine Lehrerin / deinen Lehrer.',
     netz:'Keine Verbindung zum Internet. Prüfe das WLAN und versuche es noch einmal.',
-    server:'Der Server antwortet nicht richtig. Versuche es gleich noch einmal.'};
-  let C=null,login=null,server='',dirty=false,timer=null,sending=null,lastSent='',lastSendAt=0,suppress=false,status='',photoRun=null,photoFail=0;
+    server:'Der Server antwortet nicht richtig. Versuche es gleich noch einmal.',
+    plogin:'Benutzername oder PIN vom Partner ist falsch.',pgesperrt:'Zu viele falsche Versuche mit diesem Benutzernamen. Wartet 10 Minuten.',
+    pklasse:'Diese Seite ist für die Klasse vom Partner nicht freigeschaltet.',pselbst:'Das bist du selbst. Gib den Benutzernamen von deinem Partner ein.',
+    pschon:'Dieser Partner ist schon in eurer Gruppe.',pandere:'Dieser Partner ist schon in einer anderen Gruppe. Er muss dort zuerst „Gruppe verlassen“.',
+    pvoll:'Die Gruppe ist voll (höchstens 4 Personen).',pnicht:'Diese Person ist nicht in der Gruppe.',
+    aktion:'Der Server kennt Partnerarbeit noch nicht. Die Lehrkraft muss die neue Code.gs bereitstellen.'};
+  let C=null,login=null,server='',gruppe=null,grpKnown=false,ready=false,early=false,dirty=false,timer=null,sending=null,lastSent='',lastSendAt=0,suppress=false,status='',photoRun=null,photoFail=0;
   const qs=new URLSearchParams(location.search);
   const idOk=s=>/^[A-Za-z0-9_-]{20,}$/.test(s||'');
   const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}};
   const lsSet=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
   const metaKey=()=>'fs-meta-'+C.app;
   const meta=()=>lsGet(metaKey())||{};
+  const grpU=()=>gruppe&&gruppe.leiter?gruppe.leiter.u:(login?login.u:'');   // wem gehört der gemeinsame Stand?
+  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const pageLink=()=>location.origin+location.pathname;
   const photoList=()=>C.photos?C.photos().filter(p=>p.ph):[];
   const photosPending=()=>photoList().some(p=>p.ph.src&&!p.ph.fid);
@@ -850,7 +914,7 @@ const Cloud=(function(){
       try{const r=await call(s,{action:'login',u:cu,p:cp,app:C.app,titel:C.titel,link:pageLink()});
         if(!r.ok){say('bad',ERR[r.err]||ERR.server);b.disabled=false;pI.value='';pI.focus();return;}
         login={u:cu,p:cp,s,name:r.name||'',voll:r.voll||r.name||'',klasse:r.klasse||''};lsSet(LOGIN_KEY,login);
-        ov.remove();applyServer(r.data);C.onLogin(login);
+        ov.remove();setGroup(r.gruppe);applyServer(r.data);C.onLogin(login);
       }catch(err){say('bad',ERR.netz);b.disabled=false;}
     };
   }
@@ -859,26 +923,29 @@ const Cloud=(function(){
   function applyServer(d){
     const m=meta();
     let localT=m.t||0;
-    if(m.owner&&m.owner!==login.u){suppress=true;C.setState(null);suppress=false;localT=0;}  // Stand eines anderen Kindes vom Gerät entfernen
+    if((m.owner&&m.owner!==login.u)||(m.owner&&(m.grp||m.owner)!==grpU())){suppress=true;C.setState(null);suppress=false;localT=0;}  // Stand eines anderen Kindes / einer anderen Gruppe vom Gerät entfernen
     const serverT=(d&&d.state)?(d.t||0):-1;
     if(serverT>localT||(serverT>=0&&serverT===localT&&!hasLocal())){
       suppress=true;C.setState(d.state);suppress=false;
-      lsSet(metaKey(),{owner:login.u,t:serverT});lastSent=JSON.stringify(C.getState());dirty=false;
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:serverT});lastSent=JSON.stringify(C.getState());dirty=false;
     }else if(serverT>=0&&serverT===localT){
-      lsSet(metaKey(),{owner:login.u,t:localT});lastSent=JSON.stringify(C.getState());dirty=false;   // schon gleich
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:localT});lastSent=JSON.stringify(C.getState());dirty=false;   // schon gleich
+      if(early){lastSent='';lsSet(metaKey(),{owner:login.u,grp:grpU(),t:Date.now()});dirty=true;send();}   // Änderungen vor dem Laden (z. B. offline)
     }else{
-      lsSet(metaKey(),{owner:login.u,t:localT});
+      lsSet(metaKey(),{owner:login.u,grp:grpU(),t:localT});
       if(localT>0||(!m.owner&&hasLocal())){dirty=true;send();}
     }
-    idle();syncPhotos();
+    ready=true;early=false;idle();syncPhotos();
+    setTimeout(changed,0);   // Änderungen seit dem Öffnen (z. B. Name) jetzt melden
   }
   const hasLocal=()=>C.hasProgress?!!C.hasProgress():true;
 
   function changed(){
     if(suppress||!login)return;
+    if(!ready){early=true;return;}   // erst nach dem Abgleich mit dem Server – sonst überschreibt ein altes iPad neuere Arbeit
     syncPhotos();
     const js=JSON.stringify(C.getState());if(js===lastSent)return;
-    lsSet(metaKey(),{owner:login.u,t:Date.now()});dirty=true;
+    lsSet(metaKey(),{owner:login.u,grp:grpKnown?grpU():(meta().grp||login.u),t:Date.now()});dirty=true;   // Gruppe erst nach dem Laden sicher bekannt
     if(status!=='off')setStatus('busy');schedule();
   }
   function schedule(){if(timer)return;const wait=Math.max(3000,8000-(Date.now()-lastSendAt));timer=setTimeout(()=>{timer=null;send();},wait);}
@@ -889,7 +956,7 @@ const Cloud=(function(){
     if(js===lastSent){dirty=false;idle();return Promise.resolve(true);}
     setStatus('busy');
     sending=call(login.s,Object.assign(base(),{action:'save',t:meta().t||Date.now(),state:st,sum:C.getSummary()}),keep)
-      .then(r=>{if(r.ok){lastSent=js;dirty=JSON.stringify(C.getState())!==js;idle();return !dirty;}
+      .then(r=>{if(r.ok){if('gruppe' in r&&JSON.stringify(r.gruppe)!==JSON.stringify(gruppe)){setGroup(r.gruppe);}lastSent=js;dirty=JSON.stringify(C.getState())!==js;idle();return !dirty;}
         if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt'){forceLogout(ERR[r.err]);return false;}
         setStatus('off');return false;})
       .catch(()=>{setStatus('off');return false;})
@@ -923,12 +990,78 @@ const Cloud=(function(){
     return photoRun;
   }
 
+  /* ---- Partnerarbeit ---- */
+  let grpEl=null;
+  function setGroup(g){gruppe=g||null;grpKnown=true;if(grpEl)renderGroup(grpEl);if(C.onGroup){const sp=suppress;suppress=true;try{C.onGroup(gruppe,login);}finally{suppress=sp;}}}   // ohne „geändert“ (sonst würde der alte Stand hochgeladen)
+  function others(){if(!gruppe||!login)return [];return [gruppe.leiter].concat(gruppe.partner).filter(m=>m.u!==login.u);}
+  function renderGroup(el){
+    grpEl=el;if(!el)return;
+    if(!login){el.innerHTML='';return;}
+    const me=login.u,mem=gruppe?[gruppe.leiter].concat(gruppe.partner):[{u:me,name:login.voll||me}];
+    el.innerHTML=`<div class="grp"><div class="grp-h">👥 Wer arbeitet zusammen? <span class="fs-sub">(group)</span></div>
+      <ul class="grp-l">${mem.map(m=>`<li><span>👤 <b>${esc(m.name)}</b> <span class="fs-sub">${esc(m.u)}</span>${m.u===me?' <span class="grp-du">du</span>':''}</span>
+        ${gruppe&&m.u!==gruppe.leiter.u?`<button class="grp-x" data-u="${esc(m.u)}">${m.u===me?'🚪 Gruppe verlassen':'✖ entfernen'}</button>`:''}</li>`).join('')}</ul>
+      ${mem.length<4?'<button class="btn sec grp-add" type="button">➕ Partner hinzufügen</button>':''}
+      <p class="grp-tip">Dein Partner gibt hier <b>seinen eigenen</b> Benutzernamen und seine PIN ein. Dann wird eure Arbeit für <b>alle in der Gruppe</b> gespeichert.
+      Arbeitet zusammen an <b>einem</b> iPad. <span class="en">(your partner logs in here – the work is saved for everybody)</span></p></div>`;
+    const add=el.querySelector('.grp-add');if(add)add.onclick=()=>addDialog();
+    el.querySelectorAll('.grp-x').forEach(b=>{let arm=false;b.onclick=async()=>{
+      const self=b.dataset.u===me;
+      if(!arm){arm=true;b.classList.add('arm');b.textContent=self?'⚠️ Wirklich verlassen? Du behältst eine Kopie. Nochmal tippen!':'⚠️ Wirklich entfernen? Nochmal tippen!';setTimeout(()=>{arm=false;renderGroup(el);},5000);return;}
+      b.disabled=true;b.textContent='⏳ …';
+      try{await send();const r=await call(login.s,Object.assign(base(),{action:'partnerWeg',pu:b.dataset.u}));
+        if(!r.ok){alertBox(ERR[r.err]||ERR.server);if(r.gruppe!==undefined)setGroup(r.gruppe);renderGroup(el);return;}
+        if(self){lsSet(metaKey(),null);lastSent='';suppress=true;C.setState(null);suppress=false;location.reload();return;}
+        setGroup(r.gruppe);dirty=true;lastSent='';send();
+      }catch(e){alertBox(ERR.netz);renderGroup(el);}};});
+  }
+  function alertBox(t){const ov=document.createElement('div');ov.className='fs-ov';ov.innerHTML=`<div class="fs-box"><p style="font-size:18px">${esc(t)}</p><button class="go" type="button">OK</button></div>`;ov.querySelector('.go').onclick=()=>ov.remove();document.body.appendChild(ov);}
+  function addDialog(){
+    const ov=document.createElement('div');ov.className='fs-ov';
+    ov.innerHTML=`<form class="fs-box" autocomplete="off"><h2>👥 Partner hinzufügen</h2>
+      <div class="fs-sub">Gib das iPad deinem Partner. Er tippt <b>seine eigenen</b> Daten ein. <span class="en">(partner types his/her own login)</span></div>
+      <label for="gpU">Benutzername vom Partner <span class="fs-sub">(user name)</span></label>
+      <input id="gpU" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="z. B. 8b-12">
+      <label for="gpP">PIN vom Partner <span class="fs-sub">(secret number)</span></label>
+      <input id="gpP" type="password" inputmode="numeric" autocomplete="new-password" placeholder="••••">
+      <button class="go" type="submit">Verbinden 🤝</button><button class="go grp-cancel" type="button">Abbrechen</button><div class="fs-msg" id="gpMsg"></div></form>`;
+    document.body.appendChild(ov);
+    const uI=ov.querySelector('#gpU'),pI=ov.querySelector('#gpP'),m=ov.querySelector('#gpMsg'),b=ov.querySelector('.go');
+    const say=(cls,t)=>{m.className='fs-msg '+cls;m.innerHTML=t;};
+    ov.querySelector('.grp-cancel').onclick=()=>ov.remove();
+    setTimeout(()=>uI.focus(),50);
+    let force=false;
+    ov.querySelector('form').onsubmit=async e=>{e.preventDefault();
+      const pu=uI.value.trim().toLowerCase(),pp=pI.value.trim();
+      if(!pu||!pp){say('bad','Bitte Benutzername und PIN eingeben.');return;}
+      b.disabled=true;say('info','⏳ Einen Moment …');
+      try{await send();
+        const r=await call(login.s,Object.assign(base(),{action:'partnerAdd',pu,pp,force}));
+        if(!r.ok){
+          if(r.err==='peigen'){force=true;b.disabled=false;b.textContent='Trotzdem verbinden 🤝';
+            say('bad',`⚠️ ${esc(r.name||pu)} hat an dieser Seite schon <b>allein</b> gearbeitet. Wenn ihr verbindet, arbeitet ${esc(r.name||pu)} ab jetzt mit <b>eurer</b> Arbeit weiter. (Die eigene Arbeit wird für die Lehrkraft gesichert.)`);return;}
+          if(r.gruppe!==undefined)setGroup(r.gruppe);
+          say('bad',ERR[r.err]||ERR.server);b.disabled=false;pI.value='';return;}
+        ov.remove();setGroup(r.gruppe);dirty=true;lastSent='';send();
+      }catch(err){say('bad',ERR.netz);b.disabled=false;}
+    };
+  }
+
+  let loading=false;
+  function loadNow(){   // ersten Stand vom Server holen; ohne Internet: später nochmal versuchen
+    if(!login||ready||loading)return;loading=true;
+    call(login.s,Object.assign(base(),{action:'load'}))
+      .then(r=>{if(r.ok){setGroup(r.gruppe);applyServer(r.data);}else if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt')forceLogout(ERR[r.err]);else{setStatus('off');setTimeout(loadNow,15000);}})
+      .catch(()=>{setStatus('off');setTimeout(loadNow,15000);})
+      .finally(()=>{loading=false;});
+  }
+
   function flush(){if(dirty&&login){clearTimeout(timer);timer=null;send(true);}}
-  function forceLogout(msg){const s=login.s,u=login.u;login=null;lsSet(LOGIN_KEY,null);setStatus('');showLogin(s,u,msg);}
+  function forceLogout(msg){const s=login.s,u=login.u;login=null;gruppe=null;grpKnown=false;ready=false;lsSet(LOGIN_KEY,null);setStatus('');showLogin(s,u,msg);}
 
   return {
     init(opts){C=opts;
-      window.addEventListener('online',()=>{if(dirty)send();syncPhotos();});
+      window.addEventListener('online',()=>{if(login&&!ready){loadNow();return;}if(dirty)send();syncPhotos();});
       document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush();});
       window.addEventListener('pagehide',flush);
       setInterval(()=>{if(dirty&&!sending)send();if(photosPending())syncPhotos();},30000);
@@ -940,20 +1073,21 @@ const Cloud=(function(){
       if(login&&(login.s!==s||(uP&&uP!==login.u))){login=null;lsSet(LOGIN_KEY,null);}
       if(!login){showLogin(s,uP);return;}
       C.onLogin(login);setStatus('busy');
-      call(s,Object.assign(base(),{action:'load'}))
-        .then(r=>{if(r.ok)applyServer(r.data);else if(r.err==='login'||r.err==='klasse'||r.err==='gesperrt')forceLogout(ERR[r.err]);else setStatus('off');})
-        .catch(()=>{setStatus('off');});
+      loadNow();
     },
     changed,
     async now(){if(!login)return false;if(dirty||lastSent==='')dirty=true;await send();await syncPhotos();return !dirty&&!photosPending();},
     active:()=>!!login,
     configured:()=>!!server,
     user:()=>login,
+    gruppe:()=>gruppe,
+    partnerNamen:()=>others().map(m=>m.name),
+    renderGroup,
     /* Abmelden. Liefert false, wenn noch nicht alles gespeichert ist (dann force=true zum Erzwingen). */
     async logout(force){
       if(!login)return true;
       if(dirty||photosPending()){await send();await syncPhotos();if((dirty||photosPending())&&!force)return false;}
-      const s=login.s;login=null;lsSet(LOGIN_KEY,null);lsSet(metaKey(),null);lastSent='';dirty=false;setStatus('');
+      const s=login.s;login=null;gruppe=null;grpKnown=false;ready=false;lsSet(LOGIN_KEY,null);lsSet(metaKey(),null);lastSent='';dirty=false;setStatus('');
       suppress=true;C.setState(null);suppress=false;showLogin(s,'');return true;
     }
   };
@@ -995,14 +1129,14 @@ function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt
 
 function fresh(){return {app:'hebel-exp',created:new Date().toISOString(),name:'',klasse:'',partner:'',datum:new Date().toLocaleDateString('de-DE'),
   prep:{m:'',F:'',Fok:false,Fval:null,Fwrong:0,d:'',level:null},q:{},rows:{},obs:{A:'',B:'',C:''},D:{guess:null,Fs:'',Fa:''},
-  reasons:{sel:[],done:false,wrong:0},texts:{t1:'',t2:''},cloze:{vals:EXP.cloze.map(()=>''),done:false,wrong:0},teacher:{comment:'',grade:'',log:[]},page:'p0'};}
+  reasons:{sel:[],done:false,wrong:0},texts:{t1:'',t2:''},cloze:{vals:EXP.cloze.map(()=>''),done:false,wrong:0},teacher:{comment:'',grade:'',log:[]},qt:{},away:{n:0,sec:0,log:[]},page:'p0'};}
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!state||state.app!=='hebel-exp')state=fresh();
 function persistLocal(){try{localStorage.setItem(KEY,JSON.stringify(state));return true;}catch(e){return false;}}
 function save(){state.updated=new Date().toISOString();
   if(!persistLocal()&&!Cloud.active())toast('⚠️ Der Speicher ist voll. Klicke jetzt auf „💾 Speichern“, damit nichts verloren geht!',7000);
-  updateHeader();Cloud.changed();}
+  if(typeof QT!=='undefined')QT.sweep();updateHeader();Cloud.changed();}
 
 /* ---------- Navigation ---------- */
 const PAGES=[['p0','Start'],['p1','1 Vorbereitung'],['p2','2 Theorie'],['p3','A'],['p4','B'],['p5','C'],['p6','D'],['p7','Auswertung'],['p8','📤 Abgabe'],['pW','📖 Wörter']];
@@ -1090,7 +1224,7 @@ function makeMC(parent,cfg){
   const btns=cfg.opts.map((t,i)=>{const b=el('button','opt',t);b.onclick=()=>pick(i);oe.appendChild(b);return b;});
   function pick(i){if(st.done)return;st.chosen.push(i);
     if(i===cfg.c){st.done=true;btns[i].classList.add('right');btns.forEach(b=>b.disabled=true);fb.className='fb ok';fb.innerHTML='✅ Richtig! '+(cfg.explain||'');}
-    else{st.wrong++;btns[i].classList.add('wrong');btns[i].disabled=true;fb.className='fb no';fb.innerHTML='❌ Leider falsch. Versuch es nochmal!';}
+    else{st.wrong++;btns[i].classList.add('wrong');btns[i].disabled=true;fb.className='fb no';fb.innerHTML=`❌ Leider falsch. Versuch es nochmal!<div class="tip">💡 ${(cfg.why&&cfg.why[i])||'Lies die Frage noch einmal genau.'}</div>`;}
     save();if(cfg.after)cfg.after();}
   st.chosen.forEach(i=>{btns[i].classList.add(i===cfg.c?'right':'wrong');btns[i].disabled=true;});
   if(st.done){btns.forEach(b=>b.disabled=true);fb.className='fb ok';fb.innerHTML='✅ Richtig! '+(cfg.explain||'');}
@@ -1142,7 +1276,7 @@ function buildGroup(g){
 }
 function rowCard(r){
   const st=rowState(r.id),sym=HB.predSym(r),u=HB.predUnit(r),s=HB.setupText(r);
-  const c=el('div','exp');
+  const c=el('div','exp');c.dataset.row=r.id;
   const spec=r.kind==='F'?{L:r.L,KM:r.KM}:{L:r.L,R:r.R};
   c.innerHTML=`<h4>${r.id}</h4>${leverFig(spec)}<div><b>${s.left}</b> &nbsp;|&nbsp; <b>${s.right}</b></div>
    <div class="row"><span class="lbl">Vorhersage:</span>${sym} = <input class="num pred" inputmode="decimal"><b>${u}</b><button class="btn chk">Prüfen</button><button class="btn sec rev hidden">Lösung zeigen</button></div>
@@ -1223,6 +1357,7 @@ function renderSummary(){
     s+=`<text x="${bx+bw*.3}" y="${y0+h+16}" font-size="13" text-anchor="middle" font-weight="700">${r.id}</text>`;});
   $('chart').innerHTML=s+`<line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="#334155"/></svg>`;
 }
+const REASON_WHY={x1:'Das Hebelgesetz stimmt. Die Abweichungen kommen vom echten Versuch.',x2:'Die Farbe hat keinen Einfluss auf die Kraft.',x3:'Die Luft drückt auf beide Seiten gleich stark.',x4:'Der Drehpunkt in der Mitte ist richtig so – das ist kein Fehler.'};
 function initReasons(){
   const R=state.reasons,box=$('reasons');box.innerHTML='';
   EXP.reasons.forEach(r=>{const l=el('label','check',`<input type="checkbox" value="${r.id}"><span>${r.t}</span>`);const cb=l.querySelector('input');
@@ -1232,9 +1367,9 @@ function initReasons(){
     box.querySelectorAll('.check').forEach(c=>{if(c.querySelector('input').checked)c.classList.add('okc');});}
   $('reasonChk').onclick=()=>{
     const bad=R.sel.filter(id=>!EXP.reasons.find(r=>r.id===id).ok);
-    if(bad.length){R.wrong++;fb.className='fb no';fb.innerHTML=`❌ ${bad.length===1?'Ein Grund ist':bad.length+' Gründe sind'} nicht richtig (rot). Nimm ${bad.length===1?'ihn':'sie'} weg.`;
+    if(bad.length){R.wrong++;fb.className='fb no';fb.innerHTML=`❌ ${bad.length===1?'Ein Grund ist':bad.length+' Gründe sind'} nicht richtig (rot). Nimm ${bad.length===1?'ihn':'sie'} weg.<div class="tip">💡 ${bad.map(id=>REASON_WHY[id]).join('<br>')}</div>`;
       box.querySelectorAll('.check').forEach(c=>{if(bad.includes(c.querySelector('input').value))c.classList.add('bad');});}
-    else if(R.sel.length<3){fb.className='fb no';fb.textContent='Wähle mindestens 3 Gründe.';}
+    else if(R.sel.length<3){fb.className='fb no';fb.innerHTML='Wähle mindestens 3 Gründe.<div class="tip">💡 Denk an den Kraftmesser, an das Ablesen, an den Lochabstand und an die Reibung.</div>';}
     else{R.done=true;showDone();}
     save();
   };
@@ -1246,6 +1381,7 @@ function initTexts(){
   ['t1','t2'].forEach(k=>{const ta=$(k);ta.value=state.texts[k]||'';ta.oninput=()=>{state.texts[k]=ta.value;save();};
     const sb=$('s'+k);sb.innerHTML='';S[k].forEach(t=>{const sp=el('span','starter',t);sp.onclick=()=>{ta.value=(ta.value.trim()?ta.value.trim()+' ':'')+t.replace(/…\s*\.?$/,'').replace('… .','');state.texts[k]=ta.value;save();ta.focus();};sb.appendChild(sp);});});
 }
+const CLOZE_TIP=['Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Drehmoment = Hebelarm · Kraft.','F · r bleibt gleich. Wird F doppelt so groß, muss r …','Kein echter Versuch ist perfekt.'];
 function initCloze(){
   const C=state.cloze,box=$('cloze');box.innerHTML='';
   EXP.cloze.forEach((c,i)=>{const sp=el('span','',`${c.pre} `);const sel=el('select');sel.innerHTML='<option value="">…</option>'+c.opts.map(o=>`<option>${o}</option>`).join('');
@@ -1254,8 +1390,8 @@ function initCloze(){
   function showDone(){fb.className='fb ok';fb.textContent='✅ Richtig! Super.';$('clozeChk').disabled=true;sels().forEach(s=>{s.disabled=true;s.className='okc';});}
   $('clozeChk').onclick=()=>{
     if(C.vals.some(v=>!v)){fb.className='fb no';fb.textContent='Fülle alle Lücken aus.';return;}
-    let wrong=0;sels().forEach((s,i)=>{const ok=C.vals[i]===EXP.cloze[i].ans;s.className=ok?'okc':'bad';if(!ok)wrong++;});
-    if(wrong){C.wrong++;fb.className='fb no';fb.textContent=`❌ ${wrong} Lücke(n) falsch (rot). Versuch es nochmal!`;}else{C.done=true;showDone();}
+    const bad=[];sels().forEach((s,i)=>{const ok=C.vals[i]===EXP.cloze[i].ans;s.className=ok?'okc':'bad';if(!ok)bad.push(i);});
+    if(bad.length){C.wrong++;fb.className='fb no';fb.innerHTML=`❌ ${bad.length} Lücke(n) falsch (rot). Versuch es nochmal!<div class="tip">💡 ${bad.map(i=>'Lücke '+(i+1)+': '+CLOZE_TIP[i]).join('<br>')}</div>`;}else{C.done=true;showDone();}
     save();
   };
   if(C.done)showDone();
@@ -1266,13 +1402,14 @@ function renderFinal(){
   const p=HB.expProgress(state),w=HB.expWrong(state);
   const miss=PAGES.filter(([id])=>id!=='p8'&&id!=='pW'&&!pageDone(id)).map(([id,l])=>`<li><a href="#" data-p="${id}">${l}</a></li>`).join('');
   $('finalBox').innerHTML=`<h3>${esc(state.name)||'⚠️ Kein Name!'} ${state.klasse?'('+esc(state.klasse)+')':''}</h3>
-    <p>Bearbeitet: <b>${p.pct} %</b> &nbsp;·&nbsp; Fehlversuche: <b>${w.total}</b></p>
+    <p>Bearbeitet: <b>${p.pct} %</b> &nbsp;·&nbsp; Fehlversuche: <b>${w.total}</b>${state.away&&state.away.n?` &nbsp;·&nbsp; 👀 Seite verlassen: <b>${state.away.n}-mal</b> (${mmss(state.away.sec)} min)`:''}</p>
     ${miss?`<div class="warn">Noch nicht fertig:<ul class="missing">${miss}</ul>Du kannst trotzdem ein PDF erstellen.</div>`:'<div class="note">🎉 Alles fertig! Erstelle jetzt dein PDF.</div>'}
     ${state.teacher&&state.teacher.comment?`<div class="note"><b>Kommentar vom Lehrer:</b> ${esc(state.teacher.comment)}</div>`:''}`;
   $('finalBox').querySelectorAll('[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.p);});
 }
 $('mkPdf').onclick=()=>{
   if(!state.name.trim()){toast('Bitte trage zuerst auf der Startseite deinen Namen ein.');go('p0');return;}
+  if(Cloud.active()){state.partner=Cloud.partnerNamen().join(', ');persistLocal();}
   try{const blob=HB.buildExpPDF(state);HB.download(blob,`Hebel-Protokoll_${HB.safeName(state.name)}.pdf`);toast('📄 PDF erstellt! Es ist in „Downloads“.');}
   catch(e){console.error(e);toast('Fehler beim PDF: '+e.message,6000);}
 };
@@ -1299,7 +1436,8 @@ function cloudSummary(){
   return {stars:pr.done,max:pr.total,err:w.total,done:ids.filter(i=>T[i][3]>=T[i][4]).length,n:ids.length,tasks:T,
     labels:{sterne:'✅ Schritte',max:'von',fehler:'❌ Fehlversuche',erledigt:'Teile fertig'},
     fotos:HB.expPhotos(s).map(x=>x.id),
-    extra:{partner:['Partner',s.partner],t1:['Text 1: größte Abweichung',s.texts.t1],t2:['Text 2: genauer machen',s.texts.t2],
+    extra:{away:['🚪 Seite verlassen',s.away&&s.away.n?s.away.n+'× · '+mmss(s.away.sec):'–'],
+      slow:['⏰ zu langsam',(()=>{const q=s.qt||{},k=Object.keys(q),tot=k.reduce((a,i)=>a+q[i][0],0);return k.length?k.filter(i=>q[i][1]===2).length+' von '+k.length+' · Σ '+mmss(tot):'–';})()],t1:['Text 1: größte Abweichung',s.texts.t1],t2:['Text 2: genauer machen',s.texts.t2],
       obs:['Beobachtungen A/B/C',['A','B','C'].filter(k=>(s.obs[k]||'').trim()).map(k=>k+': '+s.obs[k].trim()).join(' | ')],
       reset:['Vorbereitung neu gestartet',(s.prep&&s.prep.resets)?s.prep.resets+'×':''],
       dfu:['DFU-Wörter',window.DFU?DFU.summary():'']}};
@@ -1312,6 +1450,7 @@ function showCloudUi(){
   document.querySelectorAll('.cloudOnly').forEach(e=>e.classList.toggle('hidden',!cfg));
   $('resetBtn').parentElement.classList.toggle('hidden',cfg);
   $('inName').readOnly=$('inKlasse').readOnly=on;
+  $('partnerRow').classList.toggle('hidden',on);Cloud.renderGroup(on?$('grpBox'):null);if(!on)$('grpBox').innerHTML='';
 }
 $('hSave').onclick=async()=>{
   if(!Cloud.active()){saveEnc();return;}
@@ -1323,8 +1462,165 @@ $('hOut').onclick=async()=>{
   if(!ok){outArm=true;toast('⚠️ Noch nicht alles gespeichert (kein Internet?). Warte kurz – oder klicke noch einmal auf „Abmelden“. Dann geht Ungespeichertes verloren.',7000);setTimeout(()=>outArm=false,8000);}
 };
 
+/* =====================================================================
+   ⏱ Uhr pro Aufgabe · 👀 Seite verlassen · 🧮 Rechner
+   ===================================================================== */
+state.qt=state.qt||{};state.away=Object.assign({n:0,sec:0,log:[]},state.away||{});
+const mmss=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+const QREG={};
+function qreg(id,est,elx,fin){QREG[id]={est,el:elx,fin};elx.dataset.qt=id;
+  if(!elx.querySelector(':scope > .qtop')){const t=el('div','qtop');elx.insertBefore(t,elx.firstChild);}
+  const top=elx.querySelector(':scope > .qtop');if(!top.querySelector('.qclock'))top.appendChild(el('span','qclock'));
+  if(!elx.querySelector(':scope > .timenote'))elx.appendChild(el('div','timenote'));
+  setTimeout(()=>QT.paint(id),0);}
+const QT=(()=>{
+  const acc={},noted={};let cur=null,t0=0,last=Date.now();
+  const running=()=>cur&&t0;
+  function sec(id){return (acc[id]||0)+(id===cur&&t0?(Date.now()-t0)/1000:0);}
+  function pause(){if(running()){acc[cur]=sec(cur);t0=0;}}
+  function finished(id){const r=QREG[id];return !r||(r.fin&&r.fin());}
+  function touch(id){last=Date.now();
+    if(!QREG[id]||finished(id)||state.qt[id])return;
+    if(document.visibilityState==='hidden')return;
+    if(cur!==id){pause();cur=id;}
+    if(!t0)t0=Date.now();
+    paint(id);}
+  function paint(id){
+    const r=QREG[id];if(!r||!r.el)return;
+    const p=r.el.querySelector('.qclock');if(!p)return;
+    const done=state.qt[id],s=done?done[0]:sec(id);
+    if(s<=0){p.style.display='none';return;}
+    const q=s/r.est;
+    p.style.display='';p.textContent=`⏱ ${mmss(s)} / ca. ${mmss(r.est)}`;
+    p.classList.toggle('warn',q>1.2);p.classList.toggle('over',q>1.5);p.classList.toggle('fin',!!done);
+    const n=r.el.querySelector(':scope > .timenote');if(!n)return;
+    if(done){n.classList.remove('show');return;}
+    if(q>1.5&&!noted[id+'b']){noted[id+'b']=1;n.innerHTML='⏰ Diese Aufgabe dauert schon <b>sehr lange</b>. Lies den Text oben noch einmal. Frag deinen Partner oder deine Lehrkraft. <span class="en">(re-read the text, ask for help)</span>';n.classList.add('show');}
+    else if(q>1.2&&!noted[id+'a']){noted[id+'a']=1;n.innerHTML='⏰ Diese Aufgabe dauert schon <b>länger als geplant</b>. Brauchst du Hilfe? <span class="en">(taking longer than planned – need help?)</span>';n.classList.add('show');}
+  }
+  /* Aufgabe fertig → state.qt[id] = [Sekunden, 0 ok | 1 > 120 % | 2 > 150 %] */
+  function stop(id){
+    if(state.qt[id])return;
+    const s0=sec(id),s=s0>0?Math.max(1,Math.round(s0)):0;if(cur===id){t0=0;cur=null;}
+    delete acc[id];if(s<=0)return;
+    const q=s/((QREG[id]&&QREG[id].est)||60);
+    state.qt[id]=[s,q>1.5?2:q>1.2?1:0];paint(id);}
+  function sweep(){Object.keys(QREG).forEach(id=>{if(!state.qt[id]&&finished(id))stop(id);});}
+  setInterval(()=>{if(!running())return;if(Date.now()-last>120000){pause();return;}paint(cur);},1000);
+  ['pointerdown','keydown'].forEach(ev=>window.addEventListener(ev,()=>{last=Date.now();if(cur&&!t0&&document.visibilityState!=='hidden'&&!finished(cur))t0=Date.now();},{passive:true,capture:true}));
+  ['pointerdown','focusin','input'].forEach(ev=>document.addEventListener(ev,e=>{const q=e.target&&e.target.closest&&e.target.closest('[data-qt]');if(q)touch(q.dataset.qt);},true));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')pause();});
+  return {touch,stop,pause,sec,paint,sweep};
+})();
+function registerTimers(){
+  const prep=$('pFchk').closest('.card');qreg('prepF',90,prep,()=>!!state.prep.Fok);
+  document.querySelectorAll('#thBox .q').forEach((b,i)=>qreg(['th1','th2'][i],45,b,()=>!!(state.q[['th1','th2'][i]]||{}).done));
+  EXP.rows.forEach(r=>{const c=document.querySelector(`.exp[data-row="${r.id}"]`);if(!c)return;
+    qreg(r.id,r.kind==='F'?300:300,c,()=>{const x=state.rows[r.id]||{};return (x.ok||x.revealed)&&!!x.photo&&!isNaN(parseNum(x.meas));});});
+  qreg('D',300,$('figD').closest('.card'),()=>!!(state.q.dex&&state.q.dex.done)&&!!state.D.photo&&!isNaN(parseNum(state.D.Fs))&&!isNaN(parseNum(state.D.Fa)));
+  qreg('reasons',120,$('reasons').closest('.card'),()=>!!state.reasons.done);
+  ['t1','t2'].forEach(k=>{const w=el('div','tq2');const ta=$(k),sb=$('s'+k),p=sb.previousElementSibling;p.before(w);w.append(p,sb,ta);qreg(k,240,w,()=>(state.texts[k]||'').trim().length>10);});
+  qreg('cloze',120,$('cloze').closest('.card'),()=>!!state.cloze.done);
+}
+
+/* ---------- Seite verlassen (anderer Tab / andere App) ---------- */
+let AWAY_IGNORE=false,AWAY_T0=0,AWAY_HID=false,AWAY_WHERE='';
+function awayStart(hidden){if(camActive())return;
+  if(AWAY_IGNORE)return;
+  if(hidden)AWAY_HID=true;
+  if(AWAY_T0)return;
+  AWAY_T0=Date.now();AWAY_WHERE=state.page||'';QT.pause();}
+function awayEnd(){
+  if(!AWAY_T0)return;
+  if(document.visibilityState==='hidden'||!document.hasFocus())return;
+  const sec=(Date.now()-AWAY_T0)/1000,hid=AWAY_HID;
+  AWAY_T0=0;AWAY_HID=false;
+  if(AWAY_IGNORE||camActive()){AWAY_IGNORE=false;return;}
+  if(sec<(hid?1:3))return;
+  const A=state.away;A.n++;A.sec=Math.round(A.sec+sec);
+  A.log.push([new Date().toISOString().slice(0,16),Math.round(sec),AWAY_WHERE]);if(A.log.length>30)A.log=A.log.slice(-30);
+  save();awayAlarm(sec,false);
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')awayStart(true);else setTimeout(awayEnd,300);});
+window.addEventListener('blur',()=>awayStart(false));
+window.addEventListener('focus',()=>setTimeout(awayEnd,300));
+
+
+/* ---------- Kamera / Dateiauswahl: zählt NICHT als „Seite verlassen“ ----------
+   Solange die Kamera (oder die Dateiauswahl) offen ist, wird das Verlassen nicht gezählt.
+   Ende: wenn das Foto zurückkommt („change“) oder abgebrochen wird („cancel“) – plus 3 s; spätestens nach 5 Minuten. */
+let CAM_UNTIL = 0;
+function camOpen(inp) {
+  CAM_UNTIL = Date.now() + 300000;
+  if (inp && !inp._camHook) { inp._camHook = 1; const end = () => { CAM_UNTIL = Date.now() + 3000; }; inp.addEventListener('change', end); inp.addEventListener('cancel', end); }
+}
+const camActive = () => Date.now() < CAM_UNTIL;
+(function () {
+  const orig = HTMLInputElement.prototype.click;
+  HTMLInputElement.prototype.click = function () { if (this.type === 'file') camOpen(this); return orig.apply(this, arguments); };
+  const hit = e => { const t = e.target; if (!t || !t.closest) return; const i = t.closest('input[type=file]') || (t.closest('label') && t.closest('label').querySelector('input[type=file]')); if (i) camOpen(i); };
+  document.addEventListener('pointerdown', hit, true); document.addEventListener('click', hit, true);
+})();
+
+/* ---------- Pop-up nach dem Zurückkommen: 👀 – wird gemeldet ---------- */
+function awayAlarm(sec, inTest) {
+  if (!document.getElementById('awayCss')) {
+    const st = document.createElement('style'); st.id = 'awayCss';
+    st.textContent = `#awayOv{position:fixed;inset:0;z-index:99999;background:rgba(60,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+#awayBox{background:#fff;border:6px solid #d62828;border-radius:22px;max-width:460px;width:100%;padding:22px 22px 18px;text-align:center;font-family:inherit;color:#222;animation:awayBlink .8s ease-in-out 6;box-shadow:0 0 0 0 rgba(214,40,40,.7)}
+#awayBox .eyes{font-size:64px;line-height:1;margin-bottom:8px;animation:awayEyes 1.2s ease-in-out infinite}
+#awayBox h2{margin:4px 0 8px;color:#b00020;font-size:1.45rem}
+#awayBox p{margin:6px 0;font-size:1.05rem}
+#awayBox .en{color:#777;font-size:.9rem}
+#awayBox button{margin-top:12px;background:#d62828;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1.05rem;font-weight:700;cursor:pointer}
+@keyframes awayBlink{0%,100%{border-color:#d62828;background:#fff;box-shadow:0 0 0 0 rgba(214,40,40,.7)}50%{border-color:#ff8a8a;background:#ffe3e3;box-shadow:0 0 0 14px rgba(214,40,40,0)}}
+@keyframes awayEyes{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+@media (prefers-reduced-motion:reduce){#awayBox,#awayBox .eyes{animation:none}}`;
+    document.head.appendChild(st);
+  }
+  const old = document.getElementById('awayOv'); if (old) old.remove();
+  const s = Math.max(0, Math.round(sec || 0)), t = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  const ov = document.createElement('div'); ov.id = 'awayOv';
+  ov.innerHTML = `<div id="awayBox" role="alertdialog" aria-modal="true"><div class="eyes">👀👀</div>
+    <h2>Du hast die Seite verlassen!</h2>
+    <p>Du warst <b>${t} min</b> ${inTest ? '<b>während des Tests</b> ' : ''}in einem anderen Tab oder in einer anderen App.</p>
+    <p><b>Das wird deiner Lehrkraft gemeldet.</b></p>
+    <p class="en">You left this page${inTest ? ' during the test' : ''}. This will be reported to your teacher.</p>
+    <button type="button">OK – ich bleibe auf dieser Seite</button></div>`;
+  ov.querySelector('button').onclick = () => ov.remove();
+  document.body.appendChild(ov);
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { }
+}
+
+/* ===================== 🧮 Rechner (damit niemand die App wechseln muss) ===================== */
+(function(){
+  let box=null,expr='';
+  const show=()=>{const d=box.querySelector('.cd');d.textContent=(expr||'0').replace(/\*/g,'·').replace(/\//g,':').replace(/\./g,',');};
+  function calc(){
+    if(!/^[0-9.+\-*/ ]+$/.test(expr))return;
+    try{let v=Function('"use strict";return ('+expr+')')();if(!isFinite(v)){expr='';box.querySelector('.cd').textContent='Fehler';return;}
+      v=Math.round(v*1e6)/1e6;expr=String(v);show();}catch(e){box.querySelector('.cd').textContent='Fehler';expr='';}
+  }
+  function press(k){
+    if(k==='C')expr='';else if(k==='⌫')expr=expr.slice(0,-1);else if(k==='=')return calc();
+    else{const op={'·':'*',':':'/','+':'+','−':'-'}[k];
+      if(op){if(/[+\-*/]$/.test(expr))expr=expr.slice(0,-1);if(expr||op==='-')expr+=op;}
+      else if(k===','){const lastNum=expr.split(/[+\-*/]/).pop();if(!lastNum.includes('.'))expr+=(lastNum?'':'0')+'.';}
+      else expr+=k;}
+    show();
+  }
+  function open(){
+    if(box){box.classList.toggle('hidden');return;}
+    box=el('div','calcbox',`<div class="ch"><b>🧮 Rechner</b><button class="cx" title="schließen">✖</button></div><div class="cd">0</div><div class="ck">${['C','⌫',':','·','7','8','9','−','4','5','6','+','1','2','3','=','0',','].map(k=>`<button data-k="${k}" class="${'=+−·:'.includes(k)?'op':''}${k==='='?' eq':''}${k==='0'?' zero':''}">${k}</button>`).join('')}</div>`);
+    document.body.appendChild(box);
+    box.querySelector('.cx').onclick=()=>box.classList.add('hidden');
+    box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>press(b.dataset.k));
+  }
+  $('hCalc').onclick=open;
+})();
+
 /* ---------- Start ---------- */
-initPrep();initTheory();EXP.groups.forEach(buildGroup);initD();initReasons();initTexts();initCloze();
+initPrep();initTheory();EXP.groups.forEach(buildGroup);initD();initReasons();initTexts();initCloze();registerTimers();
 $('pd').addEventListener('input',refreshAllRows);$('pFchk').addEventListener('click',refreshAllRows);
 refreshAllRows();updateHeader();go(state.page||'p0');
 Cloud.init({
@@ -1340,6 +1636,7 @@ Cloud.init({
     if(!reloadSoon){reloadSoon=true;setTimeout(()=>location.reload(),50);}   // Seite mit neuem Stand neu aufbauen
   },
   getSummary:cloudSummary,
+  onGroup:()=>{state.partner=Cloud.partnerNamen().join(', ');$('inPartner').value=state.partner;persistLocal();},
   photos:()=>HB.expPhotos(state).map(p=>({key:p.id,ph:p.photo})),
   onPhotos:()=>{persistLocal();document.querySelectorAll('.phbox').forEach(b=>b._draw&&b._draw());},
   onLogin:info=>{if(info.voll)state.name=info.voll;if(info.klasse)state.klasse=info.klasse;persistLocal();
@@ -1430,7 +1727,7 @@ window.DFU=(function(){
   const L='A-Za-zÄÖÜäöüß';
   const alts=Object.keys(FORM).sort((a,b)=>b.length-a.length).map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
   const RE=new RegExp(`(^|[^${L}])(${alts})(?=$|[^${L}])`,'gi');
-  const SKIP='button,select,option,textarea,input,a,svg,script,style,code,.words,.en,.starter,.nodfu,.dfu,.dfu-pop,.toast,.fs-ov,.overlay';
+  const SKIP='button,select,option,textarea,input,a,svg,script,style,code,.words,.en,.starter,.nodfu,.dfu,.dfu-pop,.toast,.fs-ov,.overlay,.calcbox,#awayOv,.qclock';
   const ON_KEY='dfu-on';
   const isOn=()=>{try{return localStorage.getItem(ON_KEY)!=='0';}catch(e){return true;}};
   const nice=w=>(w[2]?w[2]+' ':'')+w[1];
@@ -1450,12 +1747,18 @@ window.DFU=(function(){
       const p=n.parentElement;if(!p||p.closest(SKIP))return NodeFilter.FILTER_REJECT;
       RE.lastIndex=0;return RE.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
     const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+    // Jedes Wort nur beim ersten Vorkommen pro Kasten unterstreichen (sonst wird der Text unruhig)
+    const seen=new Map(),scopeOf=n=>n.parentElement.closest('.exp,.q,.card,.page')||root;
+    const seenSet=sc=>{if(!seen.has(sc))seen.set(sc,new Set([...sc.querySelectorAll('.dfu')].map(x=>x.dataset.w)));return seen.get(sc);};
     nodes.forEach(n=>{
-      const t=n.nodeValue,frag=document.createDocumentFragment();let last=0,m;RE.lastIndex=0;
-      while((m=RE.exec(t))){const st=m.index+m[1].length;
+      const t=n.nodeValue,frag=document.createDocumentFragment(),set=seenSet(scopeOf(n));let last=0,m,any=false;RE.lastIndex=0;
+      while((m=RE.exec(t))){const st=m.index+m[1].length,id=FORM[m[2].toLowerCase()];
+        if(set.has(id))continue;
+        set.add(id);any=true;
         if(st>last)frag.appendChild(document.createTextNode(t.slice(last,st)));
-        const sp=document.createElement('span');sp.className='dfu';sp.dataset.w=FORM[m[2].toLowerCase()];sp.textContent=m[2];frag.appendChild(sp);
+        const sp=document.createElement('span');sp.className='dfu';sp.dataset.w=id;sp.textContent=m[2];frag.appendChild(sp);
         last=st+m[2].length;}
+      if(!any)return;
       if(last<t.length)frag.appendChild(document.createTextNode(t.slice(last)));
       n.parentNode.replaceChild(frag,n);
     });
