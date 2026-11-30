@@ -1218,12 +1218,18 @@ function prepReset(){
 }
 function ready(){return state.prep.Fok&&parseNum(state.prep.d)>0;}
 
+
+/* Antworten mischen: jede:r Schüler:in (jedes Gerät) bekommt eine eigene, aber feste Reihenfolge */
+const MIX_SALT=(()=>{try{let s=localStorage.getItem('mix-salt');if(!s){s=String(Math.floor(Math.random()*1e9));localStorage.setItem('mix-salt',s);}return s;}catch(e){return String(Math.floor(Math.random()*1e9));}})();
+function mixIdx(n,id){let h=2166136261;const t=MIX_SALT+'|'+id;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}
+  let s=h||1;const r=()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296;};const a=[...Array(n).keys()];
+  for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 /* ---------- Multiple Choice ---------- */
 function makeMC(parent,cfg){
   const st=state.q[cfg.id]||(state.q[cfg.id]={done:false,wrong:0,chosen:[]});
   const box=el('div','q',`<div class="qhead">${cfg.q}</div><div class="opts"></div><div class="fb"></div>`);
   const oe=box.querySelector('.opts'),fb=box.querySelector('.fb');
-  const btns=cfg.opts.map((t,i)=>{const b=el('button','opt',t);b.onclick=()=>pick(i);oe.appendChild(b);return b;});
+  const btns=cfg.opts.map((t,i)=>{const b=el('button','opt',t);b.onclick=()=>pick(i);return b;});mixIdx(btns.length,cfg.id).forEach(k=>oe.appendChild(btns[k]));
   function pick(i){if(st.done)return;st.chosen.push(i);
     if(i===cfg.c){st.done=true;btns[i].classList.add('right');btns.forEach(b=>b.disabled=true);fb.className='fb ok';fb.innerHTML='✅ Richtig! '+(cfg.explain||'');}
     else{st.wrong++;btns[i].classList.add('wrong');btns[i].disabled=true;fb.className='fb no';fb.innerHTML=`❌ Leider falsch. Versuch es nochmal!<div class="tip">💡 ${(cfg.why&&cfg.why[i])||'Lies die Frage noch einmal genau.'}</div>`;}
@@ -1386,7 +1392,7 @@ function initTexts(){
 const CLOZE_TIP=['Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Drehmoment = Hebelarm · Kraft.','F · r bleibt gleich. Wird F doppelt so groß, muss r …','Kein echter Versuch ist perfekt.'];
 function initCloze(){
   const C=state.cloze,box=$('cloze');box.innerHTML='';
-  EXP.cloze.forEach((c,i)=>{const sp=el('span','',`${c.pre} `);const sel=el('select');sel.innerHTML='<option value="">…</option>'+c.opts.map(o=>`<option>${o}</option>`).join('');
+  EXP.cloze.forEach((c,i)=>{const sp=el('span','',`${c.pre} `);const sel=el('select');sel.innerHTML='<option value="">…</option>'+mixIdx(c.opts.length,'cz'+i).map(k=>c.opts[k]).map(o=>`<option>${o}</option>`).join('');
     sel.value=C.vals[i]||'';sel.disabled=C.done;sel.onchange=()=>{C.vals[i]=sel.value;sel.className='';save();};sp.appendChild(sel);sp.append(` ${c.post} `);box.appendChild(sp);});
   const fb=$('clozeFb'),sels=()=>[...box.querySelectorAll('select')];
   function showDone(){fb.className='fb ok';fb.textContent='✅ Richtig! Super.';$('clozeChk').disabled=true;sels().forEach(s=>{s.disabled=true;s.className='okc';});}
