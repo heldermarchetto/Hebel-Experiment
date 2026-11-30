@@ -348,6 +348,65 @@ tr.fbrow .fb:empty{display:none}
 </section>
 </main>
 
+
+<script>
+/* =====================================================================
+   👩‍🏫 LEHRKRAFT-MODUS: Wer mit einem Zugang der Klasse „LK“ angemeldet ist,
+   – bekommt keine 👀-Warnung beim Verlassen der Seite (und es wird nichts gezählt),
+   – kann alle Teile der Seite öffnen (auch Tests und gesperrte Schritte),
+   – sieht bei jeder Aufgabe die richtige Lösung (lila Kasten).
+   ===================================================================== */
+const LK = (function () {
+  const RE = /(^|[^a-z0-9])lk([^a-z0-9]|$)/i;
+  let on = false, wrapped = false;
+  const items = [];
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function wrapAway() {
+    if (wrapped) return; wrapped = true;
+    ['awayStart', 'awayEnd', 'awayAlarm'].forEach(n => {
+      try { const f = window[n]; if (typeof f === 'function') window[n] = function () { if (on) return; return f.apply(this, arguments); }; } catch (e) { }
+    });
+  }
+  function paintOne(x) {
+    let d = null; for (const c of x.el.children) if (c.classList && c.classList.contains('lksol')) d = c;
+    if (!on) { if (d) d.remove(); return; }
+    let t = ''; try { t = x.txt(); } catch (e) { t = ''; }
+    if (t == null || t === '') { if (d) d.remove(); return; }
+    if (!d) { d = document.createElement('div'); d.className = 'lksol'; x.el.appendChild(d); }
+    d.innerHTML = '👩‍🏫 <b>Lösung:</b> ' + (x.html ? t : escH(t));
+  }
+  function paint() { for (let i = items.length - 1; i >= 0; i--) { if (!items[i].el.isConnected) { items.splice(i, 1); continue; } paintOne(items[i]); } }
+  /** el: Element der Aufgabe · txt(): Lösungstext · html: true, wenn txt() HTML liefert */
+  function reg(el, txt, html) { if (!el) return; const x = { el, txt, html: !!html }; items.push(x); if (on) paintOne(x); }
+  function banner() {
+    let b = document.getElementById('lkBanner');
+    if (!on) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'lkBanner'; b.title = 'Lehrkraft-Modus: Lösungen sichtbar · alles freigeschaltet · keine 👀-Meldung'; b.textContent = '👩‍🏫 Lehrkraft-Modus'; b.onclick = () => b.classList.toggle('lk-open'); document.body.appendChild(b); }
+  }
+  function check() {
+    wrapAway();
+    let u = null; try { u = (typeof Cloud !== 'undefined' && Cloud.active && Cloud.active()) ? Cloud.user() : null; } catch (e) { }
+    const v = !!(u && RE.test(String(u.klasse || '')));
+    if (v === on) return;
+    on = v; document.body.classList.toggle('lk-mode', on); banner();
+    try { const ao = document.getElementById('awayOv'); if (on && ao) ao.remove(); } catch (e) { }
+    try { if (typeof window.LK_ON_CHANGE === 'function') window.LK_ON_CHANGE(on); } catch (e) { }
+    paint();
+  }
+  function boot() {
+    const st = document.createElement('style');
+    st.textContent = `.lksol{margin:8px 0 2px;background:#f3e8ff;border:2px dashed #7c3aed;border-radius:10px;padding:6px 10px;color:#4c1d95;font-size:.95em;line-height:1.45}
+#lkBanner{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:8600;background:#7c3aed;color:#fff;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;font-family:inherit}
+#lkBanner.lk-open::after{content:' · Lösungen sichtbar · alles frei · keine 👀-Meldung'}
+@media print{.lksol,#lkBanner{display:none!important}}`;
+    document.head.appendChild(st);
+    check(); setInterval(check, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
+  return { on: () => on, reg, paint, check };
+})();
+
+</script>
 <script>
 function zahlNorm(s){ s=String(s==null?'':s); try{ s=s.normalize('NFKC'); }catch(e){} return s.replace(/[、，﹐،٫]/g,',').replace(/[。．﹒]/g,'.').replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').replace(/[−–—﹣－‐‑]/g,'-'); }  /* breite Zeichen von chinesischen Tastaturen (z. B. „，“) in normale umwandeln */
 
@@ -647,7 +706,7 @@ const EXP = {
   th: [
     { id: 'th1', q: 'Wann ist der Hebel im Gleichgewicht?', opts: ['Wenn links und rechts gleich viele Massestücke hängen.', 'Wenn das Drehmoment links gleich groß ist wie rechts.', 'Wenn links und rechts der Abstand gleich ist.'], c: 1, why: ['Nicht nur die Anzahl zählt. Auch der Abstand zum Drehpunkt ist wichtig: Es zählt Kraft · Abstand.', '', 'Nicht nur der Abstand zählt. Auch die Kraft ist wichtig: Es zählt Kraft · Abstand.'] },
     { id: 'th2', q: 'Rechts hängen doppelt so viele Massestücke wie links. Wo müssen sie hängen?', opts: ['Doppelt so weit weg vom Drehpunkt.', 'Gleich weit weg.', 'Halb so weit weg vom Drehpunkt.'], c: 2, why: ['Dann wäre das Drehmoment rechts 4-mal so groß. F · r muss links und rechts gleich sein.', 'Gleich weit weg mit doppelter Kraft → rechts doppeltes Drehmoment. Der Hebel kippt nach rechts.', ''] },
-    { id: 'dex', q: 'Warum braucht man beim schrägen Ziehen mehr Kraft?', opts: ['Der Kraftmesser ist kaputt.', 'Nur ein Teil der Kraft dreht den Hebel. Der wirksame Hebelarm ist kleiner.', 'Die Massestücke werden schwerer.', 'Die Reibung wird kleiner.'], c: 1, why: ['Der Kraftmesser ist in Ordnung. Denk an die Richtung der Kraft.', '', 'Die Massestücke ändern sich nicht. Denk an die Richtung der Kraft.', 'Weniger Reibung würde die Kraft kleiner machen, nicht größer. Denk an den Hebelarm.'] }
+    { id: 'dex', q: 'Warum braucht man beim schrägen Ziehen mehr Kraft?', opts: ['Der Kraftmesser ist kaputt und zeigt deshalb zu viel an.', 'Nur ein Teil der Kraft dreht den Hebel. Der wirksame Hebelarm ist kleiner.', 'Die Massestücke werden schwerer, wenn man schräg zieht.', 'Die Reibung im Drehpunkt wird kleiner, also braucht man mehr Kraft.'], c: 1, why: ['Der Kraftmesser ist in Ordnung. Denk an die Richtung der Kraft.', '', 'Die Massestücke ändern sich nicht. Denk an die Richtung der Kraft.', 'Weniger Reibung würde die Kraft kleiner machen, nicht größer. Denk an den Hebelarm.'] }
   ]
 };
 EXP.rows = [].concat(...EXP.groups.map(g => g.rows.map(r => Object.assign({ kind: g.kind, group: g.key }, r))));
@@ -1228,6 +1287,7 @@ function mixIdx(n,id){let h=2166136261;const t=MIX_SALT+'|'+id;for(let i=0;i<t.l
 function makeMC(parent,cfg){
   const st=state.q[cfg.id]||(state.q[cfg.id]={done:false,wrong:0,chosen:[]});
   const box=el('div','q',`<div class="qhead">${cfg.q}</div><div class="opts"></div><div class="fb"></div>`);
+  LK.reg(box,()=>String(cfg.opts[cfg.c]).replace(/<[^>]+>/g,''));
   const oe=box.querySelector('.opts'),fb=box.querySelector('.fb');
   const btns=cfg.opts.map((t,i)=>{const b=el('button','opt',t);b.onclick=()=>pick(i);return b;});mixIdx(btns.length,cfg.id).forEach(k=>oe.appendChild(btns[k]));
   function pick(i){if(st.done)return;st.chosen.push(i);
@@ -1293,6 +1353,7 @@ function rowCard(r){
    <div class="phslot"></div>
    <div class="row"><span class="lbl">Messung:</span>${sym} = <input class="num meas" inputmode="decimal"><b>${u}</b><span class="mhint" style="font-size:15px;color:var(--muted)"></span></div>
    <div class="resbox"></div>`;
+  LK.reg(c,()=>{const p=state.prep,d=parseNum(p.d);return (p.Fval>0&&d>0)?HB.solText(r,p.Fval,d):'Erst auf der Seite „Vorbereitung“ F und d eintragen – dann erscheint hier die Lösung.';});
   const phs=c.querySelector('.phslot'),pi=c.querySelector('.pred'),chk=c.querySelector('.chk'),rev=c.querySelector('.rev'),pfb=c.querySelector('.pfb'),mi=c.querySelector('.meas'),mh=c.querySelector('.mhint'),rb=c.querySelector('.resbox');
   pi.value=st.pred;mi.value=st.meas;
   function refresh(){
@@ -1392,6 +1453,7 @@ function initTexts(){
 const CLOZE_TIP=['Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Gleichgewicht heißt: Drehmoment links = Drehmoment rechts.','Drehmoment = Hebelarm · Kraft.','F · r bleibt gleich. Wird F doppelt so groß, muss r …','Kein echter Versuch ist perfekt.'];
 function initCloze(){
   const C=state.cloze,box=$('cloze');box.innerHTML='';
+  LK.reg(box.parentNode,()=>EXP.cloze.map(c=>c.ans).join(' · '));
   EXP.cloze.forEach((c,i)=>{const sp=el('span','',`${c.pre} `);const sel=el('select');sel.innerHTML='<option value="">…</option>'+mixIdx(c.opts.length,'cz'+i).map(k=>c.opts[k]).map(o=>`<option>${o}</option>`).join('');
     sel.value=C.vals[i]||'';sel.disabled=C.done;sel.onchange=()=>{C.vals[i]=sel.value;sel.className='';save();};sp.appendChild(sel);sp.append(` ${c.post} `);box.appendChild(sp);});
   const fb=$('clozeFb'),sels=()=>[...box.querySelectorAll('select')];
